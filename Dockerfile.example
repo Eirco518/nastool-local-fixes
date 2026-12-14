@@ -1,0 +1,10 @@
+# Build a NAStool 2.9.1 image with the local fixes baked in,
+# so recreating the container does not lose the selenium upgrade or the patches.
+#   docker build -f Dockerfile.example -t nastool-local-fixes:2.9.1 .
+FROM kylinmountain/nastool:2.9.1
+
+# The bundled selenium 4.4.3 cannot talk to a current remote Chrome.
+RUN pip install --no-cache-dir "selenium==4.36.0"
+
+COPY patches/douban.py /nas-tools/app/media/douban.py
+COPY patches/chrome_helper.py /nas-tools/app/helper/chrome_helper.py

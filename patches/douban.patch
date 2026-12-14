@@ -1,0 +1,24 @@
+--- a/app/media/douban.py
++++ b/app/media/douban.py
+@@ -1,3 +1,4 @@
++import os
+ import random
+ from threading import Lock
+ from time import sleep
+@@ -195,7 +196,7 @@
+             meta_info.tmdb_id = "DB:%s" % item.get("id")
+             meta_info.douban_id = item.get("id")
+             meta_info.overview = item.get("card_subtitle") or ""
+-            meta_info.poster_path = item.get("cover_url").split('?')[0]
++            meta_info.poster_path = os.environ.get("IMGPROXY_BASE", "http://127.0.0.1:3001/?url=") + item.get("cover_url").split("?")[0]
+             rating = item.get("rating", {}) or {}
+             meta_info.vote_average = rating.get("value")
+             if meta_info not in ret_medias:
+@@ -427,6 +428,7 @@
+             # 高清海报
+             if poster_path:
+                 poster_path = poster_path.replace("s_ratio_poster", "m_ratio_poster")
++                poster_path = os.environ.get("IMGPROXY_BASE", "http://127.0.0.1:3001/?url=") + poster_path
+ 
+             ret_infos.append({
+                 'id': "DB:%s" % rid,
